@@ -20,7 +20,7 @@ public:
         vector<vector<int>> adj(r);
 
         for(int i = 0; i< r; i++){
-            for(int j = 0; j < c; j++){
+            for(int j = i+1; j < c; j++){
                 if(isConnected[i][j] == 1 && i != j){
                     adj[i].push_back(j);
                     adj[j].push_back(i);
