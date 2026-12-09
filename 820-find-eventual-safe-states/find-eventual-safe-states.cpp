@@ -15,7 +15,7 @@ public:
             }
         }
 
-        ans.push_back(u);
+        ans[u] = 1;
         recPath[u] = false;
         return false;
     }
@@ -23,7 +23,7 @@ public:
         int n = graph.size();
         vector<bool> vis(n, false);
         vector<bool> recPath(n, false);
-        vector<int> ans;
+        vector<int> ans(n,0);
 
         for(int i = 0; i< n; i++){
             if(!vis[i]){
@@ -34,8 +34,14 @@ public:
             
         }
 
-        sort(ans.begin(), ans.end());
+        vector<int> safe;
 
-        return ans;
+        for(int i = 0; i < n; i++){
+            if(ans[i] == 1){
+                safe.push_back(i);
+            }
+        }
+
+        return safe;
     }
 };
