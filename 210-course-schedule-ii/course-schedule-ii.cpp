@@ -1,7 +1,6 @@
 class Solution {
 public:
-
-    bool isCycleDfs(int src, vector<vector<int>>& edges,vector<bool> &vis, vector<bool> &recPath){
+    bool dfs(int src, vector<bool> &vis, vector<bool> &recPath, stack<int> &s,vector<vector<int>>& edges){
         vis[src] = true;
         recPath[src] = true;
 
@@ -11,7 +10,7 @@ public:
 
             if(u == src){
                 if(!vis[v]){
-                    if(isCycleDfs(v, edges, vis, recPath)){
+                    if(dfs(v, vis, recPath, s, edges)){
                         return true;
                     }
                 }
@@ -19,61 +18,34 @@ public:
                     return true;
                 }
             }
-
         }
-        
+
+        s.push(src);
         recPath[src] = false;
         return false;
     }
+    vector<int> findOrder(int n, vector<vector<int>>& edges) {
 
-
-    void topoOrder(int curr, vector<vector<int>>& p, vector<bool> &vis, stack<int> &s){
-
-        vis[curr] = true;
-
-        for(int i = 0; i< p.size(); i++){
-            if(p[i][1] == curr){
-                if(!vis[p[i][0]]){
-                    topoOrder(p[i][0], p, vis, s);
-                }
-            }
-        }
-
-        s.push(curr);
-
-    }
-
-    vector<int> findOrder(int n, vector<vector<int>>& p) {
-        
-        vector<bool> recPath(n, false);
-        vector<bool> vis(n, false);
         vector<int> ans;
+
+        vector<bool> vis(n, false);
+        vector<bool> recPath(n, false);
+        stack<int> s;
 
         for(int i = 0; i< n; i++){
             if(!vis[i]){
-                if(isCycleDfs(i, p, vis, recPath)){
+                if(dfs(i, vis,recPath, s, edges)){
                     return ans;
                 }
             }
         }
 
-        stack<int> s;
-        vis.assign(n, false);
-
-        for(int i = 0; i< n; i++){
-            if(!vis[i]){
-                topoOrder(i, p, vis, s);
-                    
-            }
-        }
-    
-        while(s.size()!= 0){
+        while(!s.empty()){
             ans.push_back(s.top());
             s.pop();
         }
 
         return ans;
-
         
     }
 };
