@@ -1,38 +1,33 @@
 class Solution {
 public:
     int ladderLength(string beginWord, string endWord, vector<string>& wordList) {
-        
-        queue<pair<string,int>> q;
-        int n = wordList.size();
-        int s = beginWord.size();
+        unordered_set<string> dict(wordList.begin(), wordList.end());
+        if (!dict.count(endWord)) return 0; // Early exit if target isn't in list
 
-        q.push({beginWord,1});
+        queue<pair<string, int>> q;
+        q.push({beginWord, 1});
+        dict.erase(beginWord); // Mark start as visited
 
-        while(!q.empty()){
-            string word = q.front().first;
-            int dist = q.front().second;
+        while (!q.empty()) {
+            auto [word, dist] = q.front();
             q.pop();
 
-            if(word == endWord){
-                return dist;
-            }
-            for(int i = 0; i< n; i++){
-                
-                int diff = 0;
+            if (word == endWord) return dist;
 
-                for(int j = 0; j< s; j++){
-                    if(wordList[i] != "" && word[j] != wordList[i][j]){
-                        diff++;
+            for (int i = 0; i < word.size(); i++) {
+                char original = word[i];
+                for (char c = 'a'; c <= 'z'; c++) {
+                    if (c == original) continue;
+                    word[i] = c;
+
+                    if (dict.count(word)) {
+                        q.push({word, dist + 1});
+                        dict.erase(word); // Erasing acts as marking visited
                     }
                 }
-
-                if(diff == 1){
-                    q.push({wordList[i],dist+1});
-                    wordList[i] = "";
-                }
-
+                word[i] = original; // Restore character before moving to index i + 1
             }
         }
-        return 0;     
+        return 0;
     }
 };
