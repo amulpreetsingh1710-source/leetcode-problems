@@ -6,11 +6,10 @@ public:
         int m = grid[0].size();
 
         if(grid[0][0] == 1 || grid[n-1][m-1] == 1) return -1;
-        vector<vector<bool>> vis(n, vector<bool>(m, false));
         
         queue<pair<pair<int, int>, int>> q;
         q.push({{0,0}, 1});
-        vis[0][0] = true;
+        grid[0][0] = 1;
 
        while(!q.empty()){
         auto u = q.front();
@@ -30,8 +29,8 @@ public:
             int c = j + delc[ptr];
 
             if(r >= 0 && r< n && c< m && c>=0){
-                if(grid[r][c] == 0 && vis[r][c] == false){
-                    vis[r][c] = true;
+                if(grid[r][c] == 0 ){
+                    grid[r][c] = 1;
                     q.push({{r, c}, dist+1});
                 }
             }
