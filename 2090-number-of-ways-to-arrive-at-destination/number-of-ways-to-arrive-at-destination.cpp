@@ -29,12 +29,12 @@ public:
 
             q.pop();
 
+            // Crucial: skip stale entries so ways[v] isn't double-counted
+            if (cost > dist[src]) continue;
+
             for(auto it: adj[src]){
                 int v = it.first;
                 long long wt = it.second;
-
-                // Crucial: skip stale entries so ways[v] isn't double-counted
-                if (cost > dist[src]) continue;
 
                 if(dist[v] > cost + wt){
                     dist[v] = cost + wt;
