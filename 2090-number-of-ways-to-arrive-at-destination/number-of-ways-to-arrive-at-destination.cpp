@@ -33,6 +33,9 @@ public:
                 int v = it.first;
                 long long wt = it.second;
 
+                // Crucial: skip stale entries so ways[v] isn't double-counted
+                if (cost > dist[src]) continue;
+
                 if(dist[v] > cost + wt){
                     dist[v] = cost + wt;
                     ways[v] = ways[src]; // Inherit path count from the new best predecessor
